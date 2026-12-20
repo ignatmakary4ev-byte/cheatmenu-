@@ -10,6 +10,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Arrange files
+        run: |
+          mkdir -p src/main/java/com/example/cheatmenu/mixin
+          mkdir -p src/main/resources/assets/cheatmenu/lang
+          mv BlockMixin.java src/main/java/com/example/cheatmenu/mixin/
+          for f in CheatMenuClient CheatScreen Feature Features Ore OreScreen Reflect XRay; do mv $f.java src/main/java/com/example/cheatmenu/; done
+          mv cheatmenu.mixins.json fabric.mod.json src/main/resources/
+          mv en_us.json ru_ru.json src/main/resources/assets/cheatmenu/lang/
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
