@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "cheatmenu",
+  "version": "${version}",
+  "name": "Cheat Menu",
+  "description": "Меню с читами по нажатию клавиши (для одиночной игры).",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["cheatmenu.mixins.json"],
+  "entrypoints": {
+    "client": ["com.example.cheatmenu.CheatMenuClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

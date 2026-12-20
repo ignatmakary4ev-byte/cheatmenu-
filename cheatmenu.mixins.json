@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "com.example.cheatmenu.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
