@@ -19,10 +19,8 @@ public class CheatMenuClient implements ClientModInitializer {
         // Клавиша по умолчанию: B. Поменять можно в настройках управления.
         openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.cheatmenu.open",
-                InputConstants.Type.KEYSYM,
                 InputConstants.KEY_B,
                 category));
-
         ClientTickEvents.END_CLIENT_TICK.register(CheatMenuClient::onTick);
     }
 
