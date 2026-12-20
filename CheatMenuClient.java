@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class CheatMenuClient implements ClientModInitializer {
     private static KeyMapping openMenuKey;
@@ -17,11 +16,11 @@ public class CheatMenuClient implements ClientModInitializer {
         KeyMapping.Category category =
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath("cheatmenu", "main"));
 
-        // Клавиша по умолчанию: правый Shift. Поменять можно в настройках управления.
+        // Клавиша по умолчанию: B. Поменять можно в настройках управления.
         openMenuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.cheatmenu.open",
                 InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
+                InputConstants.KEY_B,
                 category));
 
         ClientTickEvents.END_CLIENT_TICK.register(CheatMenuClient::onTick);
@@ -29,8 +28,8 @@ public class CheatMenuClient implements ClientModInitializer {
 
     private static void onTick(Minecraft client) {
         while (openMenuKey.consumeClick()) {
-            if (client.screen == null && client.player != null) {
-                client.setScreen(new CheatScreen());
+            if (client.gui.screen() == null && client.player != null) {
+                client.gui.setScreen(new CheatScreen());
             }
         }
         if (client.player != null) {
