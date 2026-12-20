@@ -29,7 +29,7 @@ public class CheatScreen extends Screen {
         }
 
         addRenderableWidget(Button.builder(Component.literal("Руды для рентгена..."),
-                        btn -> this.minecraft.setScreen(new OreScreen(this)))
+                        btn -> this.minecraft.gui.setScreen(new OreScreen(this)))
                 .bounds(x, y, w, h).build());
         y += 24;
 
